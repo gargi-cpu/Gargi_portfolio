@@ -185,7 +185,9 @@ const Projects = () => {
                         </Button>
                         <Button variant="outline" className="border-slate-300 hover:border-blue-600 hover:text-blue-600 transition-all duration-300">
                           <Github size={16} className="mr-2" />
-                          Source Code
+                          <a href="https://github.com/gargi-cpu" target="_blank" rel="noopener noreferrer">
+                            Source Code
+                          </a>
                         </Button>
                       </div>
                     </div>
