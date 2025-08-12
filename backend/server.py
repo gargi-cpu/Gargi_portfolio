@@ -36,6 +36,17 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+class ContactMessage(BaseModel):
+    name: str = Field(..., min_length=1, max_length=100)
+    email: EmailStr
+    subject: str = Field(..., min_length=1, max_length=200)
+    message: str = Field(..., min_length=1, max_length=2000)
+
+class ContactResponse(BaseModel):
+    success: bool
+    message: str
+    demo_mode: bool = False
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
