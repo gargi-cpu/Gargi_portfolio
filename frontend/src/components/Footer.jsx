@@ -24,7 +24,7 @@ const Footer = () => {
     },
     {
       icon: Github,
-      href: "#",
+      href: "https://github.com/gargi-cpu",
       label: "GitHub",
       color: "hover:text-slate-800"
     }
