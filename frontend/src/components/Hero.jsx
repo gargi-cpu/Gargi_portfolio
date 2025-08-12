@@ -95,7 +95,9 @@ const Hero = () => {
               <Mail size={24} />
             </a>
             <a 
-              href="#"
+              href="https://github.com/gargi-cpu"
+              target="_blank"
+              rel="noopener noreferrer"
               className="p-3 bg-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 text-slate-800 hover:bg-slate-800 hover:text-white"
             >
               <Github size={24} />
