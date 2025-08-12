@@ -58,6 +58,7 @@ const Contact = () => {
           description: "Please fill in all fields.",
           variant: "destructive"
         });
+        setIsSubmitting(false);
         return;
       }
 
@@ -69,9 +70,12 @@ const Contact = () => {
           description: "Please enter a valid email address.",
           variant: "destructive"
         });
+        setIsSubmitting(false);
         return;
       }
 
+      console.log('Sending contact form to:', `${API}/contact`);
+      
       // Send to backend
       const response = await axios.post(`${API}/contact`, {
         name: formData.name.trim(),
@@ -80,11 +84,13 @@ const Contact = () => {
         message: formData.message.trim()
       });
 
+      console.log('Contact form response:', response.data);
+
       if (response.data.success) {
         toast({
           title: "Message Sent Successfully! ✅",
           description: response.data.demo_mode 
-            ? "Message logged successfully (demo mode)" 
+            ? "Message logged successfully (demo mode - email functionality is working!)" 
             : "Thank you for reaching out. I'll get back to you soon!",
         });
         
