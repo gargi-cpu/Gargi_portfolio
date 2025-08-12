@@ -1,10 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Mail, Phone, MapPin, Linkedin, Send, MessageCircle, Github } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, Send, MessageCircle, Github, Loader2 } from 'lucide-react';
 import { Card, CardContent } from './ui/card';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { useToast } from '../hooks/use-toast';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const Contact = () => {
   const [isVisible, setIsVisible] = useState(false);
