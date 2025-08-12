@@ -64,6 +64,51 @@ async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
 
+@api_router.post("/contact", response_model=ContactResponse)
+async def send_contact_message(contact: ContactMessage):
+    try:
+        # Convert Pydantic model to dict
+        contact_data = {
+            "name": contact.name,
+            "email": contact.email,
+            "subject": contact.subject,
+            "message": contact.message
+        }
+        
+        # Save to database first
+        contact_record = {
+            "id": str(uuid.uuid4()),
+            "timestamp": datetime.utcnow(),
+            **contact_data
+        }
+        await db.contact_messages.insert_one(contact_record)
+        
+        # Send email
+        email_result = email_service.send_contact_email(contact_data)
+        
+        if email_result["success"]:
+            # Send auto-reply (if not in demo mode)
+            if not email_result.get("demo_mode", False):
+                email_service.send_auto_reply(contact_data)
+            
+            return ContactResponse(
+                success=True, 
+                message="Message sent successfully! I'll get back to you soon.",
+                demo_mode=email_result.get("demo_mode", False)
+            )
+        else:
+            raise HTTPException(status_code=500, detail=email_result["message"])
+            
+    except Exception as e:
+        logger.error(f"Contact form error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Failed to send message: {str(e)}")
+
+@api_router.get("/contact", response_model=List[dict])
+async def get_contact_messages():
+    """Get all contact messages (for admin purposes)"""
+    messages = await db.contact_messages.find().to_list(1000)
+    return messages
+
 # Include the router in the main app
 app.include_router(api_router)
 
