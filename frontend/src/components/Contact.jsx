@@ -86,6 +86,13 @@ const Contact = () => {
       value: "Connect with me",
       link: "https://www.linkedin.com/in/gargisingh-62ab82315/",
       color: "blue"
+    },
+    {
+      icon: Github,
+      title: "GitHub",
+      value: "View my repositories",
+      link: "https://github.com/gargi-cpu",
+      color: "purple"
     }
   ];
 
