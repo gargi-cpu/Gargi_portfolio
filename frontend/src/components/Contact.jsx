@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Mail, Phone, MapPin, Linkedin, Send, MessageCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, Send, MessageCircle, Github } from 'lucide-react';
 import { Card, CardContent } from './ui/card';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
